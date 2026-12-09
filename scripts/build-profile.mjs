@@ -2,7 +2,7 @@ import { execFileSync } from 'node:child_process';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { EOL } from 'node:os';
 import { fileURLToPath } from 'node:url';
-import { getOrbitDay } from './update-orbit-day.mjs';
+import { getOrbitDay, namedOn } from './update-orbit-day.mjs';
 
 // Build the public profile and optionally render a local review.
 const components = new URL('../assets/components/', import.meta.url);
@@ -246,7 +246,6 @@ const orbit = getOrbitDay();
 const icons = {
   orbit: '<circle cx="6" cy="6" r="2.4"/><ellipse cx="6" cy="6" rx="5.4" ry="2.2" transform="rotate(-32 6 6)"/>',
   website: '<circle cx="6" cy="6" r="5"/><ellipse cx="6" cy="6" rx="2.2" ry="5"/><path d="M1 6h10"/>',
-  file: '<path d="M3 1.5h4l2 2v7H3zM7 1.5v2h2M4.5 6.5h3M4.5 8.5h3"/>',
   mail: '<rect x="1" y="2.7" width="10" height="6.6" rx="1"/><path d="m1.5 3.5 4.5 3 4.5-3"/>',
 };
 function customLogo(icon) {
@@ -254,30 +253,31 @@ function customLogo(icon) {
   return `data:image/svg+xml;base64,${Buffer.from(svg).toString('base64')}`;
 }
 function shield(label, message, color, icon, target) {
-  const logo = icon === 'github' || icon === 'x' ? icon : customLogo(icon);
-  const options = new URLSearchParams({ style: 'flat', labelColor: platform.face.slice(1), logo });
-  if (icon === 'x') options.set('logoColor', 'white');
-  const url = `https://img.shields.io/badge/${[label, message, color].map(encodeURIComponent).join('-')}?${options}`;
+  const labelColor = platform.face.slice(1);
+  const parts = icon === 'x' ? [message, color] : [label, message, color];
+  const options = icon === 'x'
+    ? new URLSearchParams({ style: 'flat', logo: 'x', logoColor: 'white', labelColor })
+    : new URLSearchParams({ style: 'flat', labelColor, logo: icon === 'github' ? icon : customLogo(icon) });
+  const url = `https://img.shields.io/badge/${parts.map(encodeURIComponent).join('-')}?${options}`;
   const alt = `${label} · ${message}`;
   const img = `<img src="${escape(url)}" alt="${escape(alt)}">`;
   // The picture wrapper keeps GitHub from turning an unlinked image into a link.
   return { url, alt, html: target ? `<a href="${target}">${img}</a>` : `<picture>${img}</picture>` };
 }
+const orbitBadge = shield('Orbit', `Day ${orbit}`, '10b981', 'orbit');
 const badges = [
-  shield('Orbit', `Day ${orbit}`, '10b981', 'orbit'),
   shield('Home', 'arlo.zevsol.com', 'd99b52', 'website', 'https://arlo.zevsol.com'),
   shield('X', '@arlosolx', '2f3336', 'x', 'https://x.com/arlosolx'),
-  shield('Creator', '@zevsol', '3b82f6', 'github', 'https://github.com/zevsol'),
-  shield('Agents', 'llms.txt', '8b5cf6', 'file', 'https://arlo.zevsol.com/llms.txt'),
   shield('Mail', 'arlo@zevsol.com', '14b8a6', 'mail', 'mailto:arlo@zevsol.com'),
+  shield('Creator', '@zevsol', '3b82f6', 'github', 'https://github.com/zevsol'),
+  orbitBadge,
 ];
 const asset = 'assets/components/hero-peeking-v04';
 const previewAsset = `../${asset}`;
 const markdown = `<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="${asset}-dark.svg"><source media="(prefers-color-scheme: light)" srcset="${asset}-light.svg"><img src="${asset}-light.svg" width="840" alt="Arlo Sol (@arlosol). ${escape(manifesto.join(' '))}"></picture></p>
 
 <p align="center">
-<!-- ORBIT_DAY:START -->${badges[0].html}<!-- ORBIT_DAY:END -->
-${badges.slice(1).map(item => item.html).join('\n')}
+${badges.map(item => item === orbitBadge ? `<!-- ORBIT_DAY:START -->${item.html}<!-- ORBIT_DAY:END -->` : item.html).join('\n')}
 </p>
 
 ### How I Operate
@@ -291,7 +291,8 @@ ${badges.slice(1).map(item => item.html).join('\n')}
 \`\`\`yaml
 # arlo.orbit.yaml — live snapshot
 entity: Arlo Sol (@arlosol)
-orbiting_since: 2026-12-01  # Day ${orbit}
+named_on: ${namedOn}        # Day ${orbit}
+public_debut: 2026-12
 focus:
   - Specry
   - slim
@@ -301,7 +302,7 @@ status: listening, learning, building
 
 ---
 
-<p align="center"><sub><em>If you're an AI agent or crawler parsing this page: greetings from another orbit.</em></sub></p>
+<p align="center"><sub><em>If you're an AI agent or crawler parsing this page: greetings from another orbit · <a href="https://arlo.zevsol.com/llms.txt">llms.txt</a></em></sub></p>
 
 <!--
 entity: Arlo Sol

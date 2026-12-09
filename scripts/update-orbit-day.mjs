@@ -1,7 +1,7 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 
-const orbitStart = '2026-12-01';
+export const namedOn = '2026-06-05';
 const shanghaiDate = new Intl.DateTimeFormat('sv-SE', {
   dateStyle: 'short',
   timeZone: 'Asia/Shanghai',
@@ -9,13 +9,13 @@ const shanghaiDate = new Intl.DateTimeFormat('sv-SE', {
 
 export function getOrbitDay(now = new Date()) {
   // Compare Shanghai calendar dates rather than elapsed local hours.
-  const days = (Date.parse(shanghaiDate.format(now)) - Date.parse(orbitStart)) / 86_400_000;
+  const days = (Date.parse(shanghaiDate.format(now)) - Date.parse(namedOn)) / 86_400_000;
   return Math.max(1, days + 1);
 }
 
 function replaceOnce(text, pattern, replacement, label) {
   if ([...text.matchAll(pattern)].length !== 1) {
-    throw new Error(`Expected exactly one ¤{label} in README.md.`);
+    throw new Error(`Expected exactly one ${label} in README.md.`);
   }
   return text.replace(pattern, replacement);
 }
@@ -35,18 +35,19 @@ export function updateOrbitDay(markdown, day) {
       return open + image + close;
     }, 'marked Orbit badge block');
 
-  // Update the snapshot inside its YAML fence, leaving unrelated Day text alone.
+  // Match the naming date inside the YAML fence and preserve the comment alignment.
+  const namedOnLine = new RegExp(String.raw`^(named_on:[ \t]+${namedOn}[ \t]+# Day )\d+(?=[ \t]*\r?$)`, 'gm');
   let snapshotCount = 0;
   const result = badge.replace(/(^```yaml[ \t]*\r?\n)([\s\S]*?)(^```[ \t]*(?=\r?$))/gm,
     (_, open, content, close) => {
-      const updated = content.replace(/^(orbiting_since:[ \t]+2026-12-01[ \t]+# Day )\d+(?=[ \t]*\r?$)/gm,
+      const updated = content.replace(namedOnLine,
         (_, prefix) => {
           snapshotCount++;
           return prefix + day;
         });
       return open + updated + close;
     });
-  if (snapshotCount !== 1) throw new Error('Expected exactly one orbiting_since line in a YAML block.');
+  if (snapshotCount !== 1) throw new Error('Expected exactly one named_on line in a YAML block.');
   return result;
 }
 
