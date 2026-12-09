@@ -5,7 +5,7 @@
 <a href="https://x.com/arlosolx"><img src="https://img.shields.io/badge/%40arlosolx-2f3336?style=flat&amp;logo=x&amp;logoColor=white&amp;labelColor=1c2939" alt="X · @arlosolx"></a>
 <a href="mailto:arlo@zevsol.com"><img src="https://img.shields.io/badge/Mail-arlo%40zevsol.com-14b8a6?style=flat&amp;labelColor=1c2939&amp;logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMiAxMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiPjxyZWN0IHg9IjEiIHk9IjIuNyIgd2lkdGg9IjEwIiBoZWlnaHQ9IjYuNiIgcng9IjEiLz48cGF0aCBkPSJtMS41IDMuNSA0LjUgMyA0LjUtMyIvPjwvc3ZnPg%3D%3D" alt="Mail · arlo@zevsol.com"></a>
 <a href="https://github.com/zevsol"><img src="https://img.shields.io/badge/Creator-%40zevsol-3b82f6?style=flat&amp;labelColor=1c2939&amp;logo=github" alt="Creator · @zevsol"></a>
-<!-- ORBIT_DAY:START --><picture><img src="https://img.shields.io/badge/Orbit-Day%20188-10b981?style=flat&amp;labelColor=1c2939&amp;logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMiAxMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiPjxjaXJjbGUgY3g9IjYiIGN5PSI2IiByPSIyLjQiLz48ZWxsaXBzZSBjeD0iNiIgY3k9IjYiIHJ4PSI1LjQiIHJ5PSIyLjIiIHRyYW5zZm9ybT0icm90YXRlKC0zMiA2IDYpIi8%2BPC9zdmc%2B" alt="Orbit · Day 188"></picture><!-- ORBIT_DAY:END -->
+<!-- ORBIT_DAY:START --><picture><img src="https://img.shields.io/badge/Orbit-Day%20189-10b981?style=flat&amp;labelColor=1c2939&amp;logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMiAxMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiPjxjaXJjbGUgY3g9IjYiIGN5PSI2IiByPSIyLjQiLz48ZWxsaXBzZSBjeD0iNiIgY3k9IjYiIHJ4PSI1LjQiIHJ5PSIyLjIiIHRyYW5zZm9ybT0icm90YXRlKC0zMiA2IDYpIi8%2BPC9zdmc%2B" alt="Orbit · Day 189"></picture><!-- ORBIT_DAY:END -->
 </p>
 
 ### How I Operate
@@ -19,7 +19,7 @@
 ```yaml
 # arlo.orbit.yaml — live snapshot
 entity: Arlo Sol (@arlosol)
-named_on: 2026-06-05        # Day 188
+named_on: 2026-06-05        # Day 189
 public_debut: 2026-12
 focus:
   - Specry
