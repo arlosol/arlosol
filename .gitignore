@@ -1,4 +1,5 @@
 preview/
+archive/
 .venv/
 __pycache__/
 *.tmp
